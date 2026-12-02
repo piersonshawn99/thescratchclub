@@ -3,6 +3,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { LINKS } from "./links";
+
+const DISPLAY_DURATION_MS = 10_000;
+const HIDE_ANIMATION_MS = 600;
+
 type Variant = "emerald" | "neutral" | "black";
 
 export type AnnouncementConfig = {
@@ -16,7 +21,9 @@ export type AnnouncementConfig = {
 };
 
 export const DEFAULT_ANNOUNCEMENT: AnnouncementConfig = {
-  message: "Hamburg location — Opening November 2026",
+  message: "The Scratch Club is now open!",
+  href: LINKS.bookNow,
+  ctaLabel: "Book a bay today",
   variant: "emerald",
   dismissible: false,
 };
@@ -76,16 +83,16 @@ export default function AnnouncementBar({
     // Show the bar
     setVisible(true);
 
-    // After 5 seconds, start the slide-up fade-out
+    // Keep the announcement fully visible before starting the slide-up.
     const hideTimer = setTimeout(() => {
       setHiding(true);
-    }, 5000);
+    }, DISPLAY_DURATION_MS);
 
-    // After animation completes (600ms), fully remove it
+    // Remove the banner once its slide-up is finished.
     const removeTimer = setTimeout(() => {
       setVisible(false);
       setHiding(false);
-    }, 5600);
+    }, DISPLAY_DURATION_MS + HIDE_ANIMATION_MS);
 
     return () => {
       clearTimeout(hideTimer);
@@ -113,32 +120,21 @@ export default function AnnouncementBar({
     </svg>
   );
 
-  // Desktop full banner
-  const full = (
+  const banner = (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-center gap-4 py-2.5 text-sm font-medium tracking-wide">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 py-2 text-sm font-medium tracking-wide">
         <div className="flex items-center text-center">
           {pinIcon}
-          <p className="truncate">{message}</p>
+          <p>{message}</p>
         </div>
         {href && (
           <Link
             href={href}
-            className="ml-3 inline-flex items-center rounded-md bg-white/10 px-3 py-1.5 text-sm font-semibold hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/60"
+            className="inline-flex items-center rounded-md bg-white/10 px-3 py-1.5 text-sm font-semibold hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/60"
           >
             {ctaLabel}
           </Link>
         )}
-      </div>
-    </div>
-  );
-
-  // Mobile collapsed bar
-  const mobileCollapsed = (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-center gap-2 py-1 text-xs font-medium tracking-wide">
-        {pinIcon}
-        <p className="truncate">{message}</p>
       </div>
     </div>
   );
@@ -152,13 +148,12 @@ export default function AnnouncementBar({
         transition-all duration-600 ease-in-out
         ${hiding
           ? "max-h-0 opacity-0 border-b-0"
-          : "max-h-20 opacity-100"
+          : "max-h-32 opacity-100"
         }
       `}
-      style={{ transitionDuration: "600ms" }}
+      style={{ transitionDuration: `${HIDE_ANIMATION_MS}ms` }}
     >
-      <div className="hidden sm:block">{full}</div>
-      <div className="block sm:hidden">{mobileCollapsed}</div>
+      {banner}
     </div>
   );
 }
