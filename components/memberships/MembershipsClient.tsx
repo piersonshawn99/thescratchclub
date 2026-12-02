@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { PLANS, TERMS, Term, membershipDestination } from "@/lib/membership-config";
+import { PLANS, TERMS, Term } from "@/lib/membership-config";
 
 const TRACKMAN_MEMBERSHIPS = "https://booking.trackmangolf.com/venues/the-scratch-club/memberships";
 
@@ -32,9 +32,7 @@ export default function MembershipsClient() {
           </div>
         </fieldset>
         <div className="mt-9 grid gap-5 md:grid-cols-3">
-          {PLANS.map((plan) => {
-            const canJoinOnline = plan.id === "player" && term === "3";
-            return (
+          {PLANS.map((plan) => (
               <article key={plan.id} className={`flex flex-col border bg-white p-7 shadow-sm ${plan.popular ? "border-[#B48A39] md:-translate-y-2" : "border-[#143029]/15"}`}>
                 <div className="min-h-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#846321]">{plan.popular ? "Most Popular" : "\u00a0"}</div>
                 <h3 className="mt-3 font-serif text-3xl">{plan.name}</h3>
@@ -42,17 +40,14 @@ export default function MembershipsClient() {
                 <p className="mt-4 min-h-16 text-sm leading-6 text-[#143029]/75">{plan.description}</p>
                 <p className="mt-7 font-serif text-4xl" aria-label={`${flexible ? plan.flexible : plan.commitment} dollars per month`}>${flexible ? plan.flexible : plan.commitment}<span className="ml-1 font-sans text-sm text-[#143029]/70">/ month</span></p>
                 <p className="mt-2 text-xs text-[#143029]/70">{flexible ? "Flexible monthly" : `${term}-month commitment`}</p>
-                <Link href={canJoinOnline ? TRACKMAN_MEMBERSHIPS : membershipDestination(plan.id, term)} className="mt-8 block bg-[#143029] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#285247] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#143029]">{canJoinOnline ? "Join Player on TrackMan" : `Inquire About ${plan.name}`}</Link>
-                {canJoinOnline && (
-                  <p className="mt-3 text-sm leading-6 text-[#143029]/75">
-                    Select Player 3 Month Membership in TrackMan. Your first payment is prorated, then billing is on the 1st of each month.
-                  </p>
-                )}
+                <Link href={TRACKMAN_MEMBERSHIPS} className="mt-8 block bg-[#143029] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#285247] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#143029]">Join {plan.name} on TrackMan</Link>
+                <p className="mt-3 text-sm leading-6 text-[#143029]/75">
+                  Select <strong>{plan.name} {flexible ? "Flex" : `${term} Month`} Membership</strong> in TrackMan.
+                </p>
               </article>
-            );
-          })}
+          ))}
         </div>
-        <p className="mx-auto mt-7 max-w-3xl text-center text-sm leading-6 text-[#143029]/75">Commitment membership pricing is the same monthly rate for 3-, 6-, and 12-month terms. Contact us for enrollment in plans without an online signup button.</p>
+        <p className="mx-auto mt-7 max-w-3xl text-center text-sm leading-6 text-[#143029]/75">Your first payment is prorated when you join mid-month. Future payments are billed on the 1st. Flex memberships renew monthly.</p>
         <div className="mt-16 border-t border-[#143029]/20 pt-10 text-center">
           <h2 className="font-serif text-3xl">A Club Built Around Better Golf</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#143029]/80">Purposeful practice, Trackman feedback, coaching pathways, and a community of golfers who share the pursuit of improvement.</p>
