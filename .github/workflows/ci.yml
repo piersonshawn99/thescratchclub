@@ -47,6 +47,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build for smoke check
+        run: pnpm build
+
       - name: Start built server and run smoke check
         run: |
           pnpm start &
@@ -72,6 +75,9 @@ jobs:
 
       - name: Install dependencies (including @playwright/test)
         run: pnpm install --frozen-lockfile
+
+      - name: Build for end-to-end tests
+        run: pnpm build
 
       - name: Start built server
         run: pnpm start &
