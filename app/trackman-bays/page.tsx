@@ -127,7 +127,7 @@ export default function TrackmanBaysPage() {
             <Link
               href="https://portal.trackmangolf.com"
               target="_blank"
-              className="inline-flex items-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors shadow-sm"
+              className="booking-cta inline-flex items-center rounded-xl px-6 py-3 text-sm font-semibold transition-colors shadow-sm"
             >
               Book a Bay
             </Link>
@@ -436,7 +436,7 @@ export default function TrackmanBaysPage() {
             <Link
               href="https://portal.trackmangolf.com"
               target="_blank"
-              className="inline-flex items-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors"
+              className="booking-cta inline-flex items-center rounded-xl px-6 py-3 text-sm font-semibold transition-colors"
             >
               Book a Bay
             </Link>
