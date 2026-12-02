@@ -55,7 +55,7 @@ export default function ScratchClubLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("book_bay_clicked", { location: "features" })}
-            className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+            className="booking-cta inline-flex items-center justify-center rounded-xl px-5 py-3 shadow-sm transition"
           >
             Book a Bay
           </a>
@@ -274,7 +274,7 @@ function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("book_bay_clicked", { location: "hero" })}
-              className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="booking-cta inline-flex items-center justify-center rounded-xl px-6 py-3 shadow-sm transition"
             >
               Book a Bay
             </a>

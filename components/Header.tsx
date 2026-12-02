@@ -178,7 +178,7 @@ export default function Header() {
               <div className="hidden md:flex shrink-0 items-center gap-3">
                 <Link
                   href={ctaHref}
-                  className="inline-flex items-center rounded-xl border border-[#143029] bg-[#143029] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#285247] focus:outline-none focus:ring-2 focus:ring-[#143029] focus:ring-offset-2"
+                  className="booking-cta inline-flex items-center rounded-xl border border-[#143029] px-4 py-2 text-sm font-semibold shadow-sm"
                   onClick={() => track("cta_click", { label: "Book a Bay", location: "header" })}
                 >
                   Book a Bay
@@ -224,7 +224,7 @@ export default function Header() {
                 </div>
                 <Link
                   href={ctaHref}
-                  className="inline-flex items-center rounded-xl border border-[#143029] bg-[#143029] px-3 py-2 text-sm font-semibold text-white hover:bg-[#285247]"
+                  className="booking-cta inline-flex items-center rounded-xl border border-[#143029] px-3 py-2 text-sm font-semibold"
                   onClick={() => track("cta_click", { label: "Book a Bay", location: "header_mobile" })}
                 >
                   Book a Bay
