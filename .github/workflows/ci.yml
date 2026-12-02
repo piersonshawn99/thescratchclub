@@ -59,7 +59,7 @@ jobs:
 
   e2e:
     needs: smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services: {}
     steps:
       - name: Checkout
