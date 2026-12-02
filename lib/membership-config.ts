@@ -1,8 +1,10 @@
 export type PlanId = "player" | "performance" | "pursuit";
 export type Term = "flex" | "3" | "6" | "12";
 export const TERMS: { id: Term; label: string }[] = [
-  { id: "3", label: "3 months" }, { id: "6", label: "6 months" },
-  { id: "12", label: "12 months" }, { id: "flex", label: "Flexible monthly" },
+  { id: "flex", label: "Flexible Monthly" },
+  { id: "3", label: "3 months" },
+  { id: "6", label: "6 months" },
+  { id: "12", label: "12 months" },
 ];
 export const PLANS: { id: PlanId; name: string; tagline: string; description: string; commitment: number; flexible: number; popular?: boolean }[] = [
   { id: "player", name: "Player", tagline: "Play More. Stay Sharp.", description: "For golfers who want regular practice and occasional rounds.", commitment: 129, flexible: 139 },
