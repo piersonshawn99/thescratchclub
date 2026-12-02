@@ -86,7 +86,7 @@ jobs:
         run: pnpm dlx wait-on http://localhost:3000/coaching --timeout 30000
 
       - name: Install Playwright browsers
-        run: pnpm dlx playwright install --with-deps
+        run: pnpm exec playwright install --with-deps
 
       - name: Run Playwright E2E tests
         run: pnpm test:e2e
