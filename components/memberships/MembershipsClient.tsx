@@ -6,7 +6,7 @@ import { PLANS, TERMS, Term } from "@/lib/membership-config";
 const TRACKMAN_MEMBERSHIPS = "https://booking.trackmangolf.com/venues/the-scratch-club/memberships";
 
 export default function MembershipsClient() {
-  const [term, setTerm] = useState<Term>("3");
+  const [term, setTerm] = useState<Term>("flex");
   const flexible = term === "flex";
   return (
     <div className="min-h-screen bg-[#F8F5EC] text-[#143029]">
@@ -18,7 +18,7 @@ export default function MembershipsClient() {
       <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16" aria-labelledby="plans-title">
         <div className="text-center">
           <h2 id="plans-title" className="font-serif text-3xl sm:text-4xl">Choose Your Membership</h2>
-          <p className="mt-3 text-[#143029]/75">Three ways to pursue better golf.</p>
+          <p className="mt-3 text-lg sm:text-xl text-[#143029]/75">Four ways to pursue better golf.</p>
         </div>
         <fieldset className="mx-auto mt-9 max-w-3xl">
           <legend className="mb-3 text-center text-sm font-semibold">Membership term</legend>
