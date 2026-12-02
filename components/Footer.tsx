@@ -16,6 +16,8 @@ const PRIMARY = [
 
 const SECONDARY = [
   { label: "About", href: LINKS.about },
+  { label: "FAQ", href: "/faq" },
+  { label: "Reviews & Feedback", href: "/reviews" },
   { label: "Contact", href: LINKS.contact },
   { label: "Explore Memberships", href: LINKS.memberships, isCta: true },
   

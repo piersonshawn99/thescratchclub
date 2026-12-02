@@ -1,19 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LINKS } from "@/components/links";
+
+export const metadata: Metadata = {
+  title: "Indoor Golf FAQ | The Scratch Club",
+  description: "What to know before your first TrackMan session at The Scratch Club.",
+};
+
+const groups = [
+  {
+    title: "Your first visit",
+    questions: [
+      ["Do I need a membership to book?", "Anyone can reserve a simulator bay. Choose a date and time in TrackMan."],
+      ["Can beginners play?", "Yes. You can practice on the virtual range, play a course, or explore coaching."],
+      ["What should I bring?", "Bring your golf clubs. If you’re unsure what equipment you’ll need, contact the club before your visit."],
+      ["Can I bring friends or family?", "Our bays are designed for up to four players. Reserve one bay for your group and allow more time if everyone wants to play a round."],
+    ],
+  },
+  {
+    title: "Booking and memberships",
+    questions: [
+      ["Is the booking price per person?", "The price is per bay. TrackMan shows the price for the date and time you select."],
+      ["How do I cancel or reschedule?", "Check your booking confirmation for the cancellation terms and instructions. Contact us if you need help with a reservation."],
+      ["How do memberships work?", "Choose Player, Performance, or Pursuit and sign up through TrackMan. Monthly payments are billed on the 1st, with a prorated first payment when you join mid-month."],
+      ["Can I buy a gift card online?", "Yes. Buy a digital gift card through TrackMan and share the emailed code with the recipient."],
+    ],
+  },
+];
+
 export default function FAQPage() {
-  const faqs = [
-    { q: "Do I need a membership to book a simulator bay?", a: "No. Anyone can book. Members get priority booking windows and discounted rates." },
-    { q: "Can I bring friends or family to my session?", a: "Yes—our bays are designed for up to 4 players. Please be respectful of time and pace." },
-    { q: "Do you offer coaching?", a: "Yes. We offer 1-on-1 lessons, multi-pack options, and league-style coaching. Book via the Coaching page." },
-    { q: "What is your cancellation policy?", a: "Cancel or reschedule up to 12 hours in advance without penalty. Late cancellations may incur a fee." },
-    { q: "Is Trackman included?", a: "Yes. All bays are Trackman-powered with full data and virtual courses." }
-  ];
-  return (<main className="mx-auto max-w-5xl px-6 py-16">
-    <h1 className="text-3xl font-semibold tracking-tight">FAQ</h1>
-    <p className="mt-4 text-neutral-600">Answers to common questions about memberships, coaching, and booking.</p>
-    <dl className="mt-10 space-y-6">{faqs.map((f,i)=>(
-      <div key={i} className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <dt className="text-base font-semibold">{f.q}</dt>
-        <dd className="mt-2 text-neutral-700">{f.a}</dd>
+  return (
+    <main className="min-h-screen bg-[#F8F5EC] text-[#143029]">
+      <header className="bg-[#143029] px-5 py-16 text-center text-[#F8F5EC]">
+        <h1 className="font-serif text-4xl sm:text-6xl">Frequently Asked Questions</h1>
+        <p className="mx-auto mt-5 max-w-xl">What to know before you book your first TrackMan session.</p>
+      </header>
+      <div className="mx-auto max-w-3xl space-y-10 px-5 py-12">
+        {groups.map((group) => (
+          <section key={group.title}>
+            <h2 className="mb-4 font-serif text-3xl">{group.title}</h2>
+            <div className="divide-y divide-[#143029]/15 border border-[#143029]/15 bg-white">
+              {group.questions.map(([question, answer]) => (
+                <details key={question} className="px-5 py-4">
+                  <summary className="cursor-pointer font-semibold">{question}</summary>
+                  <p className="mt-3 leading-7">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link className="bg-[#143029] px-5 py-3 font-semibold text-white" href={LINKS.bookNow}>Book a Bay</Link>
+          <Link className="underline underline-offset-4" href={LINKS.contact}>Contact us</Link>
+          <Link className="underline underline-offset-4" href={LINKS.giftCards}>Gift Cards</Link>
+        </div>
       </div>
-    ))}</dl>
-  </main>);
+    </main>
+  );
 }
