@@ -56,11 +56,18 @@ export default function LeaguesPage() {
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
           <div className="max-w-3xl text-white drop-shadow-md">
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">Golf’s more fun with a little competition.</h1>
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">Indoor Golf Leagues</h1>
             <p className="mt-4 text-lg sm:text-xl text-white/90">
               Stay tuned for upcoming league announcements. Want first dibs when leagues open? Drop your name below.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section id="schedule" className="bg-[#F8F5EC] py-12 text-[#143029]" aria-labelledby="schedule-title">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="schedule-title" className="font-serif text-3xl">League Schedule</h2>
+          <p className="mt-3 max-w-2xl leading-7">Season dates and tee times will be posted here once confirmed. Join the interest list to get the schedule when registration opens.</p>
         </div>
       </section>
 
@@ -72,7 +79,7 @@ export default function LeaguesPage() {
               <div className="rounded-2xl border border-neutral-200 p-6 sm:p-8 shadow-sm">
                 <h2 className="text-2xl font-semibold tracking-tight">Get on the list</h2>
                 <p className="mt-2 text-neutral-600">
-                  We’ll email you league formats, schedules, and early-bird pricing as soon as we launch.
+                  We’ll email you league formats, schedules, and registration details as soon as we launch.
                 </p>
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
