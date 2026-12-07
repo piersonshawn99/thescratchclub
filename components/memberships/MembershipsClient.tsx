@@ -32,12 +32,12 @@ const MEMBERSHIPS = [
     options: [
       {
         name: "Signature Flex Monthly",
-        price: 530,
+        price: 380,
         term: "Month to month"
       },
       {
         name: "Signature Annual",
-        price: 500,
+        price: 350,
         term: "12-month commitment, billed monthly"
       }
     ],
@@ -68,6 +68,9 @@ export default function MembershipsClient() {
             <section key={membership.name} className="border-t border-[#143029]/20 pt-6">
               <h3 className="font-serif text-3xl">{membership.name}</h3>
               <p className="mt-2 text-[#143029]/75">{membership.tagline}</p>
+              {membership.name === "Signature" && (
+                <p className="mt-2 text-sm font-semibold text-[#846321]">Founding membership pricing</p>
+              )}
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#143029]/85">
                 {membership.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
               </ul>
