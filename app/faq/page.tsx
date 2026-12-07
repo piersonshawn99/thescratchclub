@@ -22,7 +22,7 @@ const groups = [
     questions: [
       ["Is the booking price per person?", "The price is per bay. TrackMan shows the price for the date and time you select."],
       ["How do I cancel or reschedule?", "Check your booking confirmation for the cancellation terms and instructions. Contact us if you need help with a reservation."],
-      ["How do memberships work?", "Choose Player Flex Monthly or Player Annual and sign up through TrackMan. Monthly payments are billed on the 1st, with a prorated first payment when you join mid-month."],
+      ["How do memberships work?", "Choose a Player or Signature membership with a flexible monthly or 12-month term and sign up through TrackMan. Monthly payments are billed on the 1st, with a prorated first payment when you join mid-month."],
       ["Can I buy a gift card online?", "Yes. Buy a digital gift card through TrackMan and share the emailed code with the recipient."],
     ],
   },

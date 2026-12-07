@@ -4,7 +4,7 @@ import MembershipsClient from "@/components/memberships/MembershipsClient";
 export const metadata = {
   title: "Memberships | The Scratch Club",
   description:
-    "Compare Player Flex Monthly and Player Annual golf memberships at The Scratch Club, with included weekday bay time and preferred rates.",
+    "Compare Player and Signature golf memberships at The Scratch Club. Choose flexible monthly billing or a 12-month commitment and sign up through TrackMan.",
 };
 
 export default function Page() {
