@@ -1,13 +1,13 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
-import { PLANS, TERMS, Term } from "@/lib/membership-config";
 
 const TRACKMAN_MEMBERSHIPS = "https://booking.trackmangolf.com/venues/the-scratch-club/memberships";
 
+const PLAYER_OPTIONS = [
+  { name: "Player Flex Monthly", price: 220, term: "Month to month" },
+  { name: "Player Annual", price: 200, term: "12-month commitment, billed monthly" },
+];
+
 export default function MembershipsClient() {
-  const [term, setTerm] = useState<Term>("flex");
-  const flexible = term === "flex";
   return (
     <div className="min-h-screen bg-[#F8F5EC] text-[#143029]">
       <section className="bg-[#143029] px-5 py-16 text-center text-[#F8F5EC] sm:py-20">
@@ -18,34 +18,30 @@ export default function MembershipsClient() {
       <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16" aria-labelledby="plans-title">
         <div className="text-center">
           <h2 id="plans-title" className="font-serif text-3xl sm:text-4xl">Choose Your Membership</h2>
-          <p className="mt-3 text-lg sm:text-xl text-[#143029]/75">Four ways to pursue better golf.</p>
+          <p className="mt-3 text-lg sm:text-xl text-[#143029]/75">Play More. Stay Sharp.</p>
         </div>
-        <fieldset className="mx-auto mt-9 max-w-3xl">
-          <legend className="mb-3 text-center text-sm font-semibold">Membership term</legend>
-          <div className="flex flex-wrap justify-center gap-2">
-            {TERMS.map((option) => (
-              <label key={option.id} className={`cursor-pointer rounded-md border px-4 py-3 text-sm font-medium focus-within:ring-2 focus-within:ring-[#143029] focus-within:ring-offset-2 ${term === option.id ? "border-[#143029] bg-[#143029] text-white" : "border-[#143029]/30 bg-white text-[#143029]"}`}>
-                <input type="radio" name="membership-term" className="sr-only" value={option.id} checked={term === option.id} onChange={() => setTerm(option.id)} />
-                {option.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
-          {PLANS.map((plan) => (
-              <article key={plan.id} className={`flex flex-col border bg-white p-7 shadow-sm ${plan.popular ? "border-[#B48A39] md:-translate-y-2" : "border-[#143029]/15"}`}>
-                <div className="min-h-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#846321]">{plan.popular ? "Most Popular" : "\u00a0"}</div>
-                <h3 className="mt-3 font-serif text-3xl">{plan.name}</h3>
-                <p className="mt-2 text-sm font-semibold">{plan.tagline}</p>
-                <p className="mt-4 min-h-16 text-sm leading-6 text-[#143029]/75">{plan.description}</p>
-                <p className="mt-7 font-serif text-4xl" aria-label={`${flexible ? plan.flexible : plan.commitment} dollars per month`}>${flexible ? plan.flexible : plan.commitment}<span className="ml-1 font-sans text-sm text-[#143029]/70">/ month</span></p>
-                <p className="mt-2 text-xs text-[#143029]/70">{flexible ? "Flexible monthly" : `${term}-month commitment`}</p>
-                <Link href={TRACKMAN_MEMBERSHIPS} className="mt-8 block bg-[#143029] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#285247] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#143029]">Join {plan.name} on TrackMan</Link>
-                <p className="mt-3 text-sm leading-6 text-[#143029]/75">
-                  Select <strong>{plan.name} {flexible ? "Flex" : `${term} Month`} Membership</strong> in TrackMan.
-                </p>
-              </article>
+        <div className="mx-auto mt-9 grid max-w-3xl gap-5 sm:grid-cols-2">
+          {PLAYER_OPTIONS.map((option) => (
+            <article key={option.name} className="flex flex-col border border-[#143029]/15 bg-white p-7 shadow-sm">
+              <h3 className="font-serif text-3xl">{option.name}</h3>
+              <p className="mt-4 font-serif text-4xl">
+                ${option.price}<span className="ml-1 font-sans text-sm text-[#143029]/70">/ month</span>
+              </p>
+              <p className="mt-2 text-sm text-[#143029]/75">{option.term}</p>
+              <Link href={TRACKMAN_MEMBERSHIPS} className="mt-7 block bg-[#143029] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#285247] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#143029]">View {option.name} on TrackMan</Link>
+              <p className="mt-3 text-sm text-[#143029]/75">Select <strong>{option.name}</strong> on the TrackMan memberships page.</p>
+            </article>
           ))}
+        </div>
+        <div className="mx-auto mt-8 max-w-3xl border-y border-[#143029]/20 py-6">
+          <h3 className="font-serif text-2xl">Included with both Player plans</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#143029]/85">
+            <li>Up to 2 included bay hours per weekday, Monday–Friday, midnight–4 p.m.</li>
+            <li>One upcoming included reservation at a time, subject to availability.</li>
+            <li>Up to 3 guests included at no extra charge.</li>
+            <li>Additional bay time at $45 per hour during peak or off-peak hours.</li>
+            <li>No joining fee.</li>
+          </ul>
         </div>
         <p className="mx-auto mt-7 max-w-3xl text-center text-sm leading-6 text-[#143029]/75">Your first payment is prorated when you join mid-month. Future payments are billed on the 1st. Flex memberships renew monthly.</p>
         <div className="mt-16 border-t border-[#143029]/20 pt-10 text-center">
