@@ -4,22 +4,23 @@ const TRACKMAN_MEMBERSHIPS = "https://booking.trackmangolf.com/venues/the-scratc
 
 const MEMBERSHIPS = [
   {
-    name: "Player",
+    name: "Founders Player",
     tagline: "Play More. Stay Sharp.",
     options: [
       {
-        name: "Player Flex Monthly",
+        name: "Founders Player Flex Monthly",
         price: 220,
         term: "Month to month"
       },
       {
-        name: "Player Annual",
+        name: "Founders Player Annual",
         price: 200,
         term: "12-month commitment, billed monthly"
       }
     ],
     benefits: [
-      "Up to 2 included bay hours per weekday, Monday–Friday, midnight–4 p.m.",
+      "Up to 2 included bay hours daily during off-peak hours.",
+      "Off-peak hours: Monday–Friday, midnight–4 p.m.; Saturday–Sunday, midnight–9 a.m. and 6 p.m.–midnight.",
       "One upcoming included reservation at a time, subject to availability.",
       "Up to 3 guests included at no extra charge.",
       "Additional bay time at $45 per hour during peak or off-peak hours.",
@@ -27,16 +28,16 @@ const MEMBERSHIPS = [
     ]
   },
   {
-    name: "Signature",
+    name: "Founders Signature",
     tagline: "Your Game. Your Schedule.",
     options: [
       {
-        name: "Signature Flex Monthly",
+        name: "Founders Signature Flex Monthly",
         price: 380,
         term: "Month to month"
       },
       {
-        name: "Signature Annual",
+        name: "Founders Signature Annual",
         price: 350,
         term: "12-month commitment, billed monthly"
       }
@@ -61,16 +62,18 @@ export default function MembershipsClient() {
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16" aria-labelledby="plans-title">
         <div className="text-center">
-          <h2 id="plans-title" className="font-serif text-3xl sm:text-4xl">Choose Your Membership</h2>
+          <h2 id="plans-title" className="font-serif text-3xl sm:text-4xl">Choose Your Founders Membership</h2>
+          <div className="mx-auto mt-6 max-w-3xl border border-[#DBB158] bg-white px-5 py-5 sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#846321]">Limited to our first 100 members</p>
+            <p className="mt-2 font-serif text-2xl">Lock in your Founders rate for 12 months</p>
+            <p className="mt-2 text-sm leading-6 text-[#143029]/85">Available across both Founders tiers. Your rate is guaranteed for 12 months from enrollment as long as your membership remains active. Rates may change after the first 12 months.</p>
+          </div>
         </div>
         <div className="mx-auto mt-9 max-w-3xl space-y-10">
           {MEMBERSHIPS.map((membership) => (
             <section key={membership.name} className="border-t border-[#143029]/20 pt-6">
               <h3 className="font-serif text-3xl">{membership.name}</h3>
               <p className="mt-2 text-[#143029]/75">{membership.tagline}</p>
-              {membership.name === "Signature" && (
-                <p className="mt-2 text-sm font-semibold text-[#846321]">Founding membership pricing</p>
-              )}
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#143029]/85">
                 {membership.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
               </ul>
