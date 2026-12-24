@@ -318,7 +318,7 @@ function FoundingMembershipsBand() {
           <div className="absolute left-0 top-[54%] z-10 hidden w-[58%] -translate-y-1/2 lg:block">
             <Image
               src="/images/founding/scratch-club-golfer.jpg"
-              alt="Golfer practicing in an indoor TrackMan bay at The Scratch Club"
+              alt="AI-assisted image of a golfer finishing a swing in a Scratch Club bay"
               width={1366}
               height={768}
               quality={100}
@@ -359,7 +359,7 @@ function FoundingMembershipsBand() {
           <div className="space-y-6 lg:hidden">
             <Image
               src="/images/founding/scratch-club-golfer.jpg"
-              alt="Golfer practicing in an indoor TrackMan bay at The Scratch Club"
+              alt="AI-assisted image of a golfer finishing a swing in a Scratch Club bay"
               width={1366}
               height={768}
               quality={100}
