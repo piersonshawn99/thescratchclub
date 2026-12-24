@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <main className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-8 lg:px-8">
       {/* Hero */}
       <section className="text-center">
         <p className="text-sm font-medium tracking-wide text-[#143029]">Locally owned in Livingston County</p>
@@ -44,7 +44,7 @@ export default function AboutPage() {
       </section>
 
       {/* Facility tour — real photos of The Scratch Club */}
-      <section className="mt-14 rounded-3xl bg-[#F8F5EC] p-5 ring-1 ring-[#E6EDE8] sm:p-8 lg:p-10" aria-labelledby="facility-tour-title">
+      <section className="mt-9 rounded-3xl bg-[#F8F5EC] p-5 ring-1 ring-[#E6EDE8] sm:p-8" aria-labelledby="facility-tour-title">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#846321]">Take a look around</p>
           <h2 id="facility-tour-title" className="mt-2 text-3xl font-semibold tracking-tight text-[#143029] sm:text-4xl">Inside The Scratch Club</h2>
