@@ -43,6 +43,48 @@ export default function AboutPage() {
         </p>
       </section>
 
+      {/* Facility tour — real photos of The Scratch Club */}
+      <section className="mt-14 rounded-3xl bg-[#F8F5EC] p-5 ring-1 ring-[#E6EDE8] sm:p-8 lg:p-10" aria-labelledby="facility-tour-title">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#846321]">Take a look around</p>
+          <h2 id="facility-tour-title" className="mt-2 text-3xl font-semibold tracking-tight text-[#143029] sm:text-4xl">Inside The Scratch Club</h2>
+          <p className="mt-3 text-neutral-700">From the putting green to our private simulator suites, see the spaces where you can practice, play, and relax with friends.</p>
+        </div>
+
+        <figure className="mt-8 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200">
+          <div className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
+            <Image src="/images/facility/club-overview.jpg" alt="Wide view across the indoor putting green, lounge and private suite entrances" fill className="object-cover object-[50%_40%]" sizes="(min-width: 1280px) 1120px, 92vw" />
+          </div>
+          <figcaption className="px-5 py-4 sm:px-6">
+            <h3 className="font-semibold text-[#143029]">Welcome to the Club</h3>
+            <p className="mt-1 text-sm text-neutral-600">A comfortable club environment with indoor practice space, a shared lounge, and private suites.</p>
+          </figcaption>
+        </figure>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          {[
+            { src: "/images/facility/putting-green.jpg", alt: "Indoor putting green beneath the Scratch Club logo", title: "Putting Green", description: "Work on your touch and short game indoors." },
+            { src: "/images/facility/lounge.jpg", alt: "Club lounge with leather seating, tables and a big-screen TV", title: "Club Lounge", description: "Relax, catch up, and enjoy the club between rounds." },
+            { src: "/images/facility/connecting-suites.jpg", alt: "Open connecting doors between private simulator suites with seating", title: "Connecting Suites", description: "A private space to play, with connecting rooms for groups." },
+            { src: "/images/facility/trackman-suite.jpg", alt: "Private simulator suite with an illuminated TrackMan screen, hitting area and seating", title: "TrackMan Simulator Suite", description: "Practice with data, play virtual courses, or enjoy a round with friends." },
+          ].map((photo) => (
+            <figure key={photo.src} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-neutral-200">
+              <div className="relative aspect-[4/3] w-full">
+                <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(min-width: 1280px) 550px, (min-width: 640px) 44vw, 92vw" />
+              </div>
+              <figcaption className="px-5 py-4">
+                <h3 className="font-semibold text-[#143029]">{photo.title}</h3>
+                <p className="mt-1 text-sm text-neutral-600">{photo.description}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/trackman-bays" className="inline-flex items-center justify-center rounded-xl bg-[#143029] px-5 py-3 text-sm font-semibold text-white hover:bg-[#285247]">Explore Our Bays</Link>
+          <Link href="/memberships" className="inline-flex items-center justify-center rounded-xl border border-[#143029]/25 bg-white px-5 py-3 text-sm font-semibold text-[#143029] hover:bg-neutral-50">View Memberships</Link>
+        </div>
+      </section>
+
       {/* Founders */}
       <section className="mt-16 grid items-center gap-10 md:grid-cols-2">
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-sm ring-1 ring-neutral-200">
