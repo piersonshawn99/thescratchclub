@@ -317,8 +317,8 @@ function FoundingMembershipsBand() {
           {/* Left simulator image */}
           <div className="absolute left-0 top-[54%] z-10 hidden w-[58%] -translate-y-1/2 lg:block">
             <Image
-              src="/images/founding/iO-sim.png"
-              alt="Golfer practicing in a Trackman iO bay"
+              src="/images/founding/scratch-club-golfer.jpg"
+              alt="Golfer practicing in an indoor TrackMan bay at The Scratch Club"
               width={1366}
               height={768}
               quality={100}
@@ -358,8 +358,8 @@ function FoundingMembershipsBand() {
           {/* Mobile stacked version */}
           <div className="space-y-6 lg:hidden">
             <Image
-              src="/images/founding/iO-sim.png"
-              alt="Golfer practicing in a Trackman iO bay"
+              src="/images/founding/scratch-club-golfer.jpg"
+              alt="Golfer practicing in an indoor TrackMan bay at The Scratch Club"
               width={1366}
               height={768}
               quality={100}
