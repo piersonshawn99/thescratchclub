@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LINKS } from "@/components/links";
 
 export const metadata: Metadata = {
   title: "About — The Scratch Club",
@@ -150,7 +151,7 @@ export default function AboutPage() {
           </div>
           <div className="flex gap-3">
            <a
-            href="https://portal.trackmangolf.com"
+            href={LINKS.bookNow}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-xl bg-[#143029] px-5 py-3 text-white shadow hover:bg-[#143029]"

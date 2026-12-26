@@ -16,6 +16,7 @@ const PRIMARY = [
 
 const SECONDARY = [
   { label: "About", href: LINKS.about },
+  { label: "Locations", href: "/locations" },
   { label: "FAQ", href: "/faq" },
   { label: "Reviews & Feedback", href: "/reviews" },
   { label: "Contact", href: LINKS.contact },
@@ -51,7 +52,8 @@ export default function Footer() {
             <div className="mt-4 text-sm text-neutral-700">
               <a className="block hover:text-[#143029]" href="mailto:info@scratchclubgolf.com">info@scratchclubgolf.com</a>
               <p>9588 Chilson Commons Circle</p>
-              <span className="block">Hamburg, MI 48169</span>
+              <span className="block">Pinckney, MI 48169</span>
+              <span className="block text-xs text-neutral-500">Hamburg Township</span>
             </div>
           </div>
 
