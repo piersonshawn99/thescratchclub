@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 test('Locations shows real facility photos and links directly to bay photos', async ({ page }) => {
   await page.goto('/locations');
   const photos = page.getByRole('region', { name: 'A Look Inside The Scratch Club' });
+  await expect(photos.getByRole('img')).toHaveCount(4);
+  await expect(photos.getByRole('img', { name: /Open connecting doors/ })).toBeVisible();
   await expect(photos.getByRole('img', { name: /Wide view of The Scratch Club/ })).toBeVisible();
   await expect(photos.getByRole('img', { name: /Actual Scratch Club private simulator suite/ })).toBeVisible();
   const visit = page.getByRole('region', { name: 'The Scratch Club' });

@@ -127,6 +127,8 @@ export default function LocationsPage() {
           {[
             { src: "/images/facility/club-overview.jpg", alt: "Wide view of The Scratch Club indoor putting green, lounge and simulator suite entrances", title: "Inside the Club", description: "Enjoy a comfortable space to practice, play and relax.", position: "object-[50%_40%]" },
             { src: "/images/facility/trackman-suite.jpg", alt: "Actual Scratch Club private simulator suite with TrackMan screen and hitting area", title: "Your Private Golf Suite", description: "A dedicated space to enjoy your golf with friends or focus on your game.", position: "object-center" },
+            { src: "/images/facility/suite-seating.jpg", alt: "Private suite sofa, counter-height table and chairs", title: "Relax Between Shots", description: "Each suite is set up so your group can enjoy the visit together.", position: "object-center" },
+            { src: "/images/facility/connecting-suites.jpg", alt: "Open connecting doors between Scratch Club simulator suites", title: "Connecting Suites", description: "Our connecting bays make the most of group play while each suite remains its own space.", position: "object-center" },
           ].map((photo) => (
             <figure key={photo.src} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
               <div className="relative aspect-[4/3] w-full">
