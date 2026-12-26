@@ -1,5 +1,6 @@
 export const LINKS = {
   about: "/about",
+  howToPlay: "/how-to-play",
   memberships: "/memberships",
   giftCards: "/gift-cards",
   coaching: "/coaching",

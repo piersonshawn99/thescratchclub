@@ -34,6 +34,7 @@ export default function FAQPage() {
       <header className="bg-[#143029] px-5 py-16 text-center text-[#F8F5EC]">
         <h1 className="font-serif text-4xl sm:text-6xl">Frequently Asked Questions</h1>
         <p className="mx-auto mt-5 max-w-xl">What to know before you book your first TrackMan session.</p>
+        <Link href={LINKS.howToPlay} className="mt-4 inline-flex rounded-xl bg-[#F8F5EC] px-5 py-3 text-sm font-semibold text-[#143029] hover:bg-white">How to Play: Step-by-Step Guide</Link>
       </header>
       <div className="mx-auto max-w-3xl space-y-10 px-5 py-12">
         {groups.map((group) => (
