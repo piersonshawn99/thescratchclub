@@ -99,6 +99,7 @@ export default function Header() {
   }, []);
 
   const nav = [
+    { label: "How to Play", href: LINKS.howToPlay },
     { label: "Memberships", href: LINKS.memberships },
     { label: "Gift Cards", href: LINKS.giftCards },
     { label: "Coaching", href: LINKS.coaching },
@@ -143,7 +144,7 @@ export default function Header() {
 
           {/* Main bar */}
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex h-12 md:h-16 items-center justify-between gap-4 lg:gap-8">
+            <div className="flex h-12 md:h-16 items-center justify-between gap-3 lg:gap-4 xl:gap-7">
               <Link
                 href="/"
                 className="flex shrink-0 items-center"
@@ -154,11 +155,11 @@ export default function Header() {
                   alt="The Scratch Club"
                   width={220}
                   height={48}
-                  className="h-8 w-auto max-w-[180px] object-contain md:h-10 md:max-w-[220px]"
+                  className="h-8 w-auto max-w-[180px] object-contain md:h-10 md:max-w-[180px] xl:max-w-[220px]"
                   priority
                 />
               </Link>
-              <nav className="hidden md:flex flex-1 items-center justify-center gap-3 text-sm text-neutral-700 lg:gap-5 xl:gap-6">
+              <nav aria-label="Main navigation" className="hidden lg:flex flex-1 items-center justify-center gap-3 whitespace-nowrap text-xs text-neutral-700 xl:gap-4 xl:text-sm 2xl:gap-6">
                 {nav.map((item) => {
                   const active = pathname === item.href;
                   return (
@@ -175,7 +176,7 @@ export default function Header() {
                 })}
               </nav>
 
-              <div className="hidden md:flex shrink-0 items-center gap-3">
+              <div className="hidden lg:flex shrink-0 items-center gap-3">
                 <Link
                   href={ctaHref}
                   className="booking-cta inline-flex items-center rounded-xl border border-[#143029] px-4 py-2 text-sm font-semibold shadow-sm"
@@ -187,7 +188,7 @@ export default function Header() {
 
               <button
                 ref={menuButtonRef}
-                className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-neutral-700 hover:bg-neutral-100"
+                className="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-neutral-700 hover:bg-neutral-100"
                 aria-label="Open menu"
                 aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
@@ -200,9 +201,10 @@ export default function Header() {
           {/* Mobile menu (collapsible) */}
           <div
             ref={menuRef}
+            aria-hidden={!open}
             className={cx(
-              "md:hidden border-top border-neutral-200 bg-white shadow-lg overflow-hidden transition-[max-height,opacity] duration-300",
-              open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+              "lg:hidden border-top border-neutral-200 bg-white shadow-lg transition-[max-height,opacity] duration-300",
+              open ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 overflow-hidden opacity-0"
             )}
           >
             <div className={cx("mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", open ? "py-4" : "py-0")}>
@@ -230,7 +232,7 @@ export default function Header() {
                   Book a Bay
                 </Link>
               </div>
-              <nav className="mt-4 grid gap-2">
+              <nav aria-label="Mobile navigation" className="mt-4 grid gap-2">
                 {nav.map((item) => {
                   const active = pathname === item.href;
                   return (

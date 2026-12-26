@@ -6,6 +6,7 @@ import { LINKS } from "./links";
 const YEAR = new Date().getFullYear();
 
 const PRIMARY = [
+  { label: "How to Play", href: LINKS.howToPlay },
   { label: "Coaching", href: LINKS.coaching },
   { label: "Courses", href: LINKS.courses },
   { label: "Leagues", href: "/leagues" },

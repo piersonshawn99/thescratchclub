@@ -110,6 +110,7 @@ export default function LocationsPage() {
               >
                 Book a Bay
               </a>
+              <Link href={LINKS.howToPlay} className="text-sm font-medium text-[#143029] underline underline-offset-4">First visit? How to Play</Link>
               <Link href="/memberships" className="text-sm font-medium text-[#143029] underline underline-offset-4">
                 Explore Memberships
               </Link>
