@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LINKS } from "@/components/links";
 
 export const metadata: Metadata = {
   title: "Trackman Bays | The Scratch Club",
@@ -97,8 +98,8 @@ const BAY_FEATURES = [
     icon: "📡",
   },
   {
-    title: "Members: 5am–1am Access",
-    body: "Members get extended hours — early mornings before work, late nights after dinner. Your schedule shouldn't decide how often you practice.",
+    title: "Flexible Member Access",
+    body: "Choose a membership that fits your practice schedule. Explore our membership plans for the included bay time and access windows.",
     icon: "🕐",
   },
 ];
@@ -125,8 +126,9 @@ export default function TrackmanBaysPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="https://portal.trackmangolf.com"
+              href={LINKS.bookNow}
               target="_blank"
+              rel="noopener noreferrer"
               className="booking-cta inline-flex items-center rounded-xl px-6 py-3 text-sm font-semibold transition-colors shadow-sm"
             >
               Book a Bay
@@ -434,8 +436,9 @@ export default function TrackmanBaysPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
             <Link
-              href="https://portal.trackmangolf.com"
+              href={LINKS.bookNow}
               target="_blank"
+              rel="noopener noreferrer"
               className="booking-cta inline-flex items-center rounded-xl px-6 py-3 text-sm font-semibold transition-colors"
             >
               Book a Bay
