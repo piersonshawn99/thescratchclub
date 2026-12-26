@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { LINKS } from "@/components/links";
 
 export const metadata: Metadata = {
@@ -170,15 +171,28 @@ export default function TrackmanBaysPage() {
           </div>
         </section>
 
-        {/* Placeholder image band */}
-        <section className="mt-16 rounded-3xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <div className="h-72 flex items-center justify-center text-neutral-400">
-            <div className="text-center">
-              <div className="text-5xl mb-3">📸</div>
-              <p className="text-sm font-medium">Bay photos coming soon</p>
-              <p className="text-xs mt-1">Your actual space — real turf, real screens, real Trackman</p>
-            </div>
+        {/* Photos of actual private simulator suites */}
+        <section id="suite-photos" className="mt-16 scroll-mt-44" aria-labelledby="suite-photos-title">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#846321]">A look inside</p>
+          <h2 id="suite-photos-title" className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">Your Private Golf Suite</h2>
+          <p className="mt-2 max-w-2xl text-neutral-600">See the actual space before you book: your hitting area, TrackMan screen, and room to relax between shots.</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            {[
+              { src: "/images/facility/trackman-suite.jpg", alt: "Actual simulator suite with TrackMan screen, hitting area and seating", title: "Ready to Play", description: "A large projection screen and a dedicated hitting area for practice and play." },
+              { src: "/images/facility/suite-seating.jpg", alt: "Private suite seating with a sofa, counter-height table and chairs", title: "Make Yourself Comfortable", description: "Relax with your group in the suite between shots and rounds." },
+            ].map((photo) => (
+              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(min-width: 1024px) 480px, (min-width: 640px) 46vw, 92vw" />
+                </div>
+                <figcaption className="p-5">
+                  <h3 className="font-semibold text-[#143029]">{photo.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{photo.description}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
+          <Link href="/about#facility-tour" className="mt-6 inline-flex items-center text-sm font-semibold text-[#143029] underline underline-offset-4">Take a tour of The Scratch Club</Link>
         </section>
 
         {/* What a session looks like */}

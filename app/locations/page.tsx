@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { LINKS } from "@/components/links";
 
 const siteUrl = "https://www.scratchclubgolf.com";
@@ -110,6 +111,7 @@ export default function LocationsPage() {
               >
                 Book a Bay
               </a>
+              <Link href="/trackman-bays#suite-photos" className="inline-flex items-center justify-center rounded-xl border border-[#143029]/30 bg-white px-5 py-3 text-sm font-semibold text-[#143029] hover:bg-neutral-50">View Our Bays</Link>
               <Link href={LINKS.howToPlay} className="text-sm font-medium text-[#143029] underline underline-offset-4">First visit? How to Play</Link>
               <Link href="/memberships" className="text-sm font-medium text-[#143029] underline underline-offset-4">
                 Explore Memberships
@@ -117,6 +119,29 @@ export default function LocationsPage() {
             </div>
           </div>
         </div>
+      </section>
+      <section className="mt-8" aria-labelledby="visit-photos-title">
+        <h2 id="visit-photos-title" className="text-2xl font-semibold tracking-tight text-[#143029]">A Look Inside The Scratch Club</h2>
+        <p className="mt-2 text-neutral-600">See our real space before your first visit.</p>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          {[
+            { src: "/images/facility/club-overview.jpg", alt: "Wide view of The Scratch Club indoor putting green, lounge and simulator suite entrances", title: "Inside the Club", description: "Enjoy a comfortable space to practice, play and relax.", position: "object-[50%_40%]" },
+            { src: "/images/facility/trackman-suite.jpg", alt: "Actual Scratch Club private simulator suite with TrackMan screen and hitting area", title: "Your Private Golf Suite", description: "A dedicated space to enjoy your golf with friends or focus on your game.", position: "object-center" },
+            { src: "/images/facility/suite-seating.jpg", alt: "Private suite sofa, counter-height table and chairs", title: "Relax Between Shots", description: "Each suite is set up so your group can enjoy the visit together.", position: "object-center" },
+            { src: "/images/facility/connecting-suites.jpg", alt: "Open connecting doors between Scratch Club simulator suites", title: "Connecting Suites", description: "Our connecting bays make the most of group play while each suite remains its own space.", position: "object-center" },
+          ].map((photo) => (
+            <figure key={photo.src} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+              <div className="relative aspect-[4/3] w-full">
+                <Image src={photo.src} alt={photo.alt} fill className={`object-cover ${photo.position}`} sizes="(min-width: 1024px) 480px, (min-width: 640px) 46vw, 92vw" />
+              </div>
+              <figcaption className="p-4 sm:p-5">
+                <h3 className="font-semibold text-[#143029]">{photo.title}</h3>
+                <p className="mt-1 text-sm text-neutral-600">{photo.description}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Link href="/about#facility-tour" className="mt-4 inline-flex text-sm font-semibold text-[#143029] underline underline-offset-4">See the full facility tour</Link>
       </section>
       <p className="mt-6 text-center text-sm text-neutral-600">
         Serving golfers from Pinckney, Hamburg, Lakeland and the surrounding Livingston County communities.
